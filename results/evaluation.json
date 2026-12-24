@@ -1,0 +1,197 @@
+{
+ "raw_frames": {
+  "pitches": 1500,
+  "speed_mph": 0.138,
+  "ivb_in": 0.206,
+  "hb_in": 0.198,
+  "plate_in": 0.082
+ },
+ "prior": {
+  "half_point_pitches": 1158,
+  "half_point_without_stuff": 846,
+  "stuff_weight": 0.859,
+  "drift": 0.319
+ },
+ "next_year": {
+  "2023-2024": {
+   "pitchers": 390,
+   "results": 0.32,
+   "expected": 0.399,
+   "stuff_runs": 0.313,
+   "no_stuff": 0.403,
+   "projection": 0.426,
+   "inside_80pct": 0.823
+  },
+  "2024-2025": {
+   "pitchers": 376,
+   "results": 0.303,
+   "expected": 0.381,
+   "stuff_runs": 0.248,
+   "no_stuff": 0.389,
+   "projection": 0.396,
+   "inside_80pct": 0.803
+  },
+  "2025-2026": {
+   "pitchers": 397,
+   "results": 0.281,
+   "expected": 0.368,
+   "stuff_runs": 0.277,
+   "no_stuff": 0.383,
+   "projection": 0.408,
+   "inside_80pct": 0.768
+  }
+ },
+ "undervalued": {
+  "2023-2024": {
+   "picked": 40,
+   "seen_next_year": 30,
+   "before_picks": 0.052,
+   "before_twins": 0.053,
+   "after_picks": 0.679,
+   "after_twins": -0.04,
+   "gap": 0.719,
+   "low": 0.368,
+   "high": 1.085,
+   "returned_picks": 0.75,
+   "returned_rest": 0.519
+  },
+  "2024-2025": {
+   "picked": 40,
+   "seen_next_year": 24,
+   "before_picks": -0.096,
+   "before_twins": -0.091,
+   "after_picks": 0.496,
+   "after_twins": -0.003,
+   "gap": 0.499,
+   "low": -0.017,
+   "high": 1.03,
+   "returned_picks": 0.6,
+   "returned_rest": 0.502
+  },
+  "2025-2026": {
+   "picked": 40,
+   "seen_next_year": 30,
+   "before_picks": -0.167,
+   "before_twins": -0.17,
+   "after_picks": 0.283,
+   "after_twins": -0.333,
+   "gap": 0.616,
+   "low": 0.334,
+   "high": 0.921,
+   "returned_picks": 0.75,
+   "returned_rest": 0.535
+  }
+ },
+ "early": [
+  {
+   "pitches": 50,
+   "pitchers": 447,
+   "results": 0.098,
+   "stuff": 0.217,
+   "both": 0.249
+  },
+  {
+   "pitches": 100,
+   "pitchers": 423,
+   "results": 0.104,
+   "stuff": 0.24,
+   "both": 0.266
+  },
+  {
+   "pitches": 150,
+   "pitchers": 399,
+   "results": 0.167,
+   "stuff": 0.281,
+   "both": 0.328
+  },
+  {
+   "pitches": 200,
+   "pitchers": 374,
+   "results": 0.162,
+   "stuff": 0.281,
+   "both": 0.34
+  },
+  {
+   "pitches": 300,
+   "pitchers": 333,
+   "results": 0.191,
+   "stuff": 0.287,
+   "both": 0.372
+  },
+  {
+   "pitches": 400,
+   "pitchers": 310,
+   "results": 0.194,
+   "stuff": 0.271,
+   "both": 0.365
+  },
+  {
+   "pitches": 600,
+   "pitchers": 230,
+   "results": 0.22,
+   "stuff": 0.345,
+   "both": 0.385
+  },
+  {
+   "pitches": 800,
+   "pitchers": 179,
+   "results": 0.248,
+   "stuff": 0.273,
+   "both": 0.374
+  },
+  {
+   "pitches": 1000,
+   "pitchers": 156,
+   "results": 0.315,
+   "stuff": 0.256,
+   "both": 0.377
+  },
+  {
+   "pitches": 1200,
+   "pitchers": 138,
+   "results": 0.337,
+   "stuff": 0.25,
+   "both": 0.403
+  }
+ ],
+ "hitters": {
+  "half_point_pa": 138,
+  "2023-2024": {
+   "n": 315,
+   "results": 0.459,
+   "expected": 0.564,
+   "projection": 0.575,
+   "inside_80pct": 0.794
+  },
+  "2024-2025": {
+   "n": 305,
+   "results": 0.497,
+   "expected": 0.533,
+   "projection": 0.538,
+   "inside_80pct": 0.813
+  },
+  "2025-2026": {
+   "n": 297,
+   "results": 0.396,
+   "expected": 0.475,
+   "projection": 0.476,
+   "inside_80pct": 0.778
+  }
+ },
+ "translation": {
+  "truth": -0.03,
+  "usual_method": -0.0641,
+  "ours": -0.0304,
+  "inside_90pct": 0.883,
+  "simulated_leagues": 300
+ },
+ "ageing": {
+  "player_seasons": 23933,
+  "peak_age": 27,
+  "sim_error_usual": 0.0237,
+  "sim_error_ours": 0.006,
+  "staying_auc": 0.785,
+  "staying_tested_on": 3826,
+  "largest_calibration_gap": 0.044
+ }
+}

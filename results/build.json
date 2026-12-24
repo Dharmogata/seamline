@@ -1,0 +1,45 @@
+{
+ "pitches": 2841417,
+ "velo": {
+  "median_gap": 0.0467,
+  "p99_gap": 0.1897
+ },
+ "plate_x": {
+  "median_gap": 0.0016,
+  "p99_gap": 0.0064
+ },
+ "plate_z": {
+  "median_gap": 0.0019,
+  "p99_gap": 0.0063
+ },
+ "hb": {
+  "median_gap": 0.0861,
+  "p99_gap": 0.5834
+ },
+ "ivb": {
+  "median_gap": 0.0897,
+  "p99_gap": 0.6202
+ },
+ "stuff_importance": {
+  "rel_z": 0.116,
+  "vaa_shape": 0.108,
+  "ivb": 0.095,
+  "is_fastball": 0.086,
+  "same_side": 0.08,
+  "velo_gap": 0.077,
+  "velo": 0.075,
+  "axis_gap": 0.062,
+  "ivb_gap": 0.062,
+  "hb_arm": 0.06,
+  "spin_rate": 0.055,
+  "hb_gap": 0.043,
+  "rel_side": 0.041,
+  "extension": 0.04
+ },
+ "contact_2026": {
+  "balls": 122641,
+  "r_ball": 0.664,
+  "r_hitters": 0.832,
+  "hitters": 334
+ }
+}
