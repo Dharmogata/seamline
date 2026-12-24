@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import duckdb, numpy as np, pandas as pd
+from seamline.newpitch import clock
 from seamline.similar import Comparer, fingerprint
 from seamline.value import undervalued
 
@@ -27,6 +28,9 @@ dots = q(f"""SELECT pitcher_id, CAST(pitch_type AS VARCHAR) t, hb, ivb, plate_x,
     QUALIFY row_number() OVER (PARTITION BY pitcher_id ORDER BY hash(game_pk, at_bat_number, pitch_number)) <= 110""")
 fp = fingerprint(q(f"SELECT pitcher_id, season, pitch_type, velo, hb_arm, ivb, spin_rate, rel_side, rel_z, extension FROM '{scored}' WHERE season={YEAR}"), 300)
 comp, name = Comparer(fp), now.set_index("pitcher_id").name
+new = pd.read_parquet(root / "results/next_pitch.parquet"); has = {(p, {"KC": "CU", "CS": "CU", "SV": "SL", "FO": "FS"}.get(t, t)) for p, t, k in zip(kinds.pitcher_id, kinds.t, kinds.n) if k >= 15}
+new = new[[(p, t) not in has for p, t in zip(new.pitcher_id, new.t)]]
+new = {k: v.nlargest(3, "grade") for k, v in new[new.grade >= 50].groupby("pitcher_id")}
 rank = now.projection.rank(pct=True)
 r2 = lambda x: None if x is None or not np.isfinite(x) else round(float(x), 2)
 out = {"year": YEAR, "league": {f"{a.t}{a.hand}": [r2(a.h), r2(a.i), round(a.v, 1)] for a in league.itertuples()}, "pitchers": [], "hitters": []}
@@ -41,6 +45,9 @@ for a, pct in zip(now.itertuples(), rank):
                for y in range(2023, YEAR + 1) if (a.pitcher_id, y) in past.index],
         "t": [{"t": c.t, "u": round(100 * c.n / a.pitches), "v": round(c.v, 1), "h": round(c.h, 1), "i": round(c.i, 1), "s": round(c.sp) if np.isfinite(c.sp) else None,
                "w": round(100 * c.w) if np.isfinite(c.w) else None, "g": round(c.g), "f": [round(float(z), 3) for z in path.loc[(a.pitcher_id, c.t)]]} for c in k.itertuples()],
+        "np": [{"t": c.t, "g": round(c.grade), "c": round(100 * c.chance), "v": round(c.velo, 1), "h": round(-c.hb_arm * (1 if a.hand == "R" else -1), 1), "i": round(c.ivb, 1),
+                "s": round(c.spin_rate / 10) * 10, "k": clock(c.hb_arm, c.ivb, c.axis_gap, 1 if a.hand == "R" else -1),
+                "e": [round(c.cxx, 1), round(-c.cxy * (1 if a.hand == "R" else -1), 1), round(c.cyy, 1)]} for c in new[a.pitcher_id].itertuples()] if a.pitcher_id in new else [],
         "d": [[c.t, round(c.hb, 1), round(c.ivb, 1), round(c.plate_x, 2), round(c.plate_z, 2)] for c in d.itertuples()],
         "sim": [name[i[0]] for i, _ in comp.nearest((a.pitcher_id, YEAR), 4) if i[0] in name.index] if (a.pitcher_id, YEAR) in comp.index else []})
 nh = H[(H.season == YEAR) & (H.pa >= 100)].copy(); hp = H.set_index(["batter_id", "season"])

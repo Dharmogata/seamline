@@ -10,6 +10,27 @@ Built and tested on **2,841,417 real MLB pitches** from 2023 to 2026. The 2026 s
 
 **[Open the board](https://dharmogata.github.io/seamline/)**, or download [`docs/index.html`](docs/index.html) and open it in a browser: it is one file with no outside requests. It switches between Korean and English, and between pitchers and hitters.
 
+## What pitch should he learn next?
+
+Most models say how good a player is. Coaches also need to know what he could become.
+
+seamline reads a pitcher's arsenal like a sentence. During training a small **transformer** has one pitch hidden and must describe it from the others, so it learns how one arm's pitches hang together. Asked about a pitch he has never thrown, it answers with a speed, a movement, a spin axis and an honest range. The stuff model then grades it.
+
+![New pitches](docs/figures/new_pitch.png)
+
+It was tested on 99 pitchers who really added a new pitch in 2026, using only what they threw before. A slider renamed a sweeper does not count as new.
+
+| Average miss on the new pitch, 2026 | Movement | Speed | Spin | Overall error |
+|---|---|---|---|---|
+| League average for that pitch | 4.05 in | 2.17 mph | 163 rpm | 0.95 |
+| Linear model on the whole arsenal | 3.27 in | 1.36 mph | 124 rpm | 0.69 |
+| Arsenal transformer | **3.21 in** | **1.21 mph** | **115 rpm** | **0.64** |
+
+- **It knows whose new pitch will be good.** The forecast matches the real first-year stuff with a correlation of 0.60. Knowing only the pitch type gives 0.46. On the 20 to 80 scale, which compares each pitch with its own type, the correlation is 0.53.
+- **New pitches start below their forecast**, by about 6 points on the 20 to 80 scale. The correction was learned on 2025. On 2026 the corrected average was 50.3 and the real one 49.8; for the best third, 57.2 and 57.2.
+- **The gain over a good linear model is real but modest.** Most of the value comes from asking the question this way.
+- It does not know whether a pitcher can learn the grip, or whether the pitch will fit his body. That is the coach's part.
+
 ## Does it find undervalued players?
 
 Each year it picks 40 pitchers with below-median results whose pitches say they are better than that. Pitchers with bad results tend to improve anyway, so beating their own past proves nothing. Each pick is compared with the three unpicked pitchers whose results were closest.
@@ -64,8 +85,8 @@ Public data has fitted paths, not frames, so frame handling is tested on 1,500 s
 
 ```bash
 pip install -e ".[dev]"
-make all      # download, build, evaluate, draw: about 5 minutes after the download
-make test     # 28 tests, no download needed
+make all      # download, build, evaluate, draw: about 25 minutes on two cores after the download, mostly training
+make test     # 33 tests, no download needed
 ```
 
 | Part | What it does |
@@ -74,6 +95,7 @@ make test     # 28 tests, no download needed
 | `physics.py` | Raw frames to pitch metrics |
 | `runs.py`, `contact.py` | Run value of every pitch; expected value of every batted ball |
 | `stuff.py` | Pitch quality from flight alone. No pitcher is graded by a model that saw him |
+| `newpitch.py` | The arsenal transformer, its ranges, and grades for imagined pitches |
 | `shrink.py` | Hierarchical model for small samples, with intervals |
 | `value.py` | Projection, undervalued picks and the matched check |
 | `translate.py`, `aging.py`, `similar.py` | Leagues, age and staying power, comparable pitchers |
@@ -87,4 +109,4 @@ make test     # 28 tests, no download needed
 
 ## Data
 
-Pitches come from the public MLB Stats API through [mlb-pitcher-data](https://github.com/lancebroz/mlb-pitcher-data) and belong to MLB Advanced Media. The raw pitches are downloaded, not stored here; `results/` and the board keep only season summaries and a sample of up to 110 pitches per pitcher and 130 batted balls per hitter. Career batting is from the [Lahman database](https://github.com/cdalzell/Lahman). This project is not connected with any club or league. Code is MIT.
+Pitches come from the public MLB Stats API through [mlb-pitcher-data](https://github.com/lancebroz/mlb-pitcher-data) and belong to MLB Advanced Media. The raw pitches are downloaded, not stored here; `results/` and the board keep only season summaries, a sample of up to 110 pitches per pitcher and 130 batted balls per hitter, and per-pitcher forecasts for new pitches. Career batting is from the [Lahman database](https://github.com/cdalzell/Lahman). This project is not connected with any club or league. Code is MIT.

@@ -42,6 +42,8 @@ cm.save_model(root / "results/contact_model.json")
 # For balls in play, learn from the expected value: same signal, much less luck
 d["target"] = np.where(d.is_in_play & d.x_runs.notna(), d.x_runs - d.count_value, d.run_value)
 models = stuff.fit_folds(d, "target", [2023, 2024, 2025])
+for k, b in enumerate(models):
+    b.save_model(root / f"data/stuff_{k}.json")
 d["stuff_rv"] = stuff.score(models, d)
 print("stuff", round(time.time() - t0))
 imp = np.mean([x.feature_importances_ for x in models], 0)
