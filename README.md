@@ -8,7 +8,7 @@ Built and tested on **2,841,417 real MLB pitches** from 2023 to 2026. The 2026 s
 
 ![Scouting board](docs/figures/board.png)
 
-The board is one file, [`docs/index.html`](docs/index.html). Open it in a browser. It switches between Korean and English, and between pitchers and hitters.
+**[Open the board](https://dharmogata.github.io/seamline/)**, or download [`docs/index.html`](docs/index.html) and open it in a browser: it is one file with no outside requests. It switches between Korean and English, and between pitchers and hitters.
 
 ## Does it find undervalued players?
 
@@ -31,6 +31,8 @@ After 100 pitches, ball flight predicts the rest of the season more than twice a
 | Results inside the 80% range | 82% | 80% | 77% |
 
 Hitters use the same method on contact quality: 0.48 against 0.40 from 2025 to 2026.
+
+![Contact value](docs/figures/contact.png)
 
 ## Metrics from raw data
 
@@ -85,4 +87,4 @@ make test     # 28 tests, no download needed
 
 ## Data
 
-Pitches come from the public MLB Stats API through [mlb-pitcher-data](https://github.com/lancebroz/mlb-pitcher-data) and belong to MLB Advanced Media. They are downloaded, not stored here. Career batting is from the [Lahman database](https://github.com/cdalzell/Lahman). This project is not connected with any club or league. Code is MIT.
+Pitches come from the public MLB Stats API through [mlb-pitcher-data](https://github.com/lancebroz/mlb-pitcher-data) and belong to MLB Advanced Media. The raw pitches are downloaded, not stored here; `results/` and the board keep only season summaries and a sample of up to 110 pitches per pitcher and 130 batted balls per hitter. Career batting is from the [Lahman database](https://github.com/cdalzell/Lahman). This project is not connected with any club or league. Code is MIT.
